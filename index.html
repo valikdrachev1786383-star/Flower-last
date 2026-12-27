@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#24111f" />
+  <meta name="theme-color" content="#101629" />
   <title>Gift Hub — Для тебя</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,14 +20,14 @@
 
   <style>
     :root {
-      --ivory: #fff0ed;
-      --muted: #dfb5be;
-      --rose-gold: #f0c6b8;
+      --ivory: #fff7ee;
+      --muted: #d7d9ed;
+      --rose-gold: #f4d5ae;
     }
 
     * { box-sizing: border-box; }
 
-    html { min-height: 100%; background: #24111f; }
+    html { min-height: 100%; background: #091321; }
 
     body {
       min-height: 100vh;
@@ -37,27 +37,59 @@
       color: var(--ivory);
       font-family: "Manrope", sans-serif;
       background:
-        radial-gradient(ellipse at 50% 43%, rgba(147, 53, 83, .52), transparent 49%),
-        radial-gradient(ellipse at 16% 82%, rgba(91, 29, 57, .48), transparent 42%),
-        linear-gradient(138deg, #1d1020 0%, #492037 49%, #24111f 100%);
-      background-size: 150% 150%;
-      animation: atmosphere 18s ease-in-out infinite alternate;
+        radial-gradient(ellipse at 50% 45%, rgba(104, 49, 102, .22), transparent 52%),
+        linear-gradient(138deg, #071722 0%, #111a31 34%, #28162f 68%, #091522 100%);
+      background-attachment: fixed;
+      position: relative;
+      isolation: isolate;
     }
 
-    @keyframes atmosphere {
-      0% { background-position: 0% 40%; filter: saturate(.94); }
-      100% { background-position: 100% 65%; filter: saturate(1.12); }
-    }
-
+    /* Moving aurora: teal, violet, rose and champagne light behind the rose. */
     body::before {
       content: "";
       position: fixed;
-      inset: 0;
-      z-index: 0;
+      inset: -18%;
+      z-index: -2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 48%, rgba(255, 166, 188, .08), transparent 43%),
-        linear-gradient(115deg, transparent 20%, rgba(255, 220, 213, .025) 50%, transparent 78%);
+        radial-gradient(ellipse 38% 48% at 14% 27%, rgba(39, 195, 177, .34), transparent 72%),
+        radial-gradient(ellipse 42% 46% at 83% 19%, rgba(125, 102, 232, .34), transparent 72%),
+        radial-gradient(ellipse 48% 42% at 79% 78%, rgba(224, 71, 133, .25), transparent 72%),
+        radial-gradient(ellipse 34% 38% at 35% 83%, rgba(28, 143, 166, .22), transparent 72%),
+        radial-gradient(ellipse 24% 28% at 50% 43%, rgba(255, 190, 132, .15), transparent 75%);
+      filter: blur(28px) saturate(1.2);
+      opacity: .9;
+      transform: translate3d(-2%, 1%, 0) scale(1.05);
+      animation: auroraDrift 24s ease-in-out infinite alternate;
+    }
+
+    /* Tiny stars and subtle diagonal light trails. */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255, 231, 195, .78) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(164, 222, 222, .55) 0 .8px, transparent 1.7px),
+        linear-gradient(118deg, transparent 0 39%, rgba(177, 235, 222, .045) 49%, transparent 58%),
+        linear-gradient(32deg, transparent 0 62%, rgba(255, 209, 171, .04) 70%, transparent 78%);
+      background-size: 137px 151px, 211px 193px, 100% 100%, 100% 100%;
+      background-position: 0 0, 62px 38px, center, center;
+      opacity: .48;
+      animation: starDrift 38s linear infinite;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, 1%, 0) scale(1.05) rotate(-2deg); filter: blur(28px) hue-rotate(-8deg) saturate(1.15); }
+      50% { transform: translate3d(2%, -1%, 0) scale(1.12) rotate(2deg); filter: blur(34px) hue-rotate(10deg) saturate(1.3); }
+      100% { transform: translate3d(-1%, 2%, 0) scale(1.08) rotate(-1deg); filter: blur(26px) hue-rotate(-4deg) saturate(1.18); }
+    }
+
+    @keyframes starDrift {
+      from { background-position: 0 0, 62px 38px, center, center; }
+      to { background-position: 0 151px, 62px 231px, center, center; }
     }
 
     .scene {
@@ -84,7 +116,7 @@
 
     .eyebrow {
       margin-bottom: 8px;
-      color: #e8bec4;
+      color: #e9d8d1;
       font-size: 9px;
       font-weight: 400;
       letter-spacing: 6px;
@@ -98,12 +130,12 @@
       font-size: clamp(44px, 6.5vw, 69px);
       font-weight: 400;
       line-height: .98;
-      text-shadow: 0 0 35px rgba(255, 172, 190, .24);
+      text-shadow: 0 0 35px rgba(255, 205, 166, .28), 0 0 70px rgba(123, 212, 204, .12);
     }
 
     .subtitle {
       margin: 10px 0 0;
-      color: #e7c2c7;
+      color: #c9d9df;
       font-size: 11px;
       font-weight: 300;
       letter-spacing: 1.3px;
@@ -121,19 +153,44 @@
     .flower-stage::before {
       content: "";
       position: absolute;
-      width: 76%;
-      height: 75%;
-      left: 12%;
-      top: 11%;
+      width: 82%;
+      height: 82%;
+      left: 9%;
+      top: 7%;
       border-radius: 50%;
-      background: radial-gradient(ellipse, rgba(255, 108, 151, .20), rgba(208, 73, 116, .07) 43%, transparent 72%);
-      filter: blur(25px);
-      animation: glowBreath 6s ease-in-out infinite alternate;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(255, 177, 154, .25), transparent 36%),
+        radial-gradient(ellipse at 42% 46%, rgba(246, 93, 150, .20), transparent 57%),
+        radial-gradient(ellipse at 60% 55%, rgba(72, 198, 185, .14), transparent 72%),
+        radial-gradient(ellipse, rgba(120, 94, 219, .12), transparent 76%);
+      filter: blur(28px);
+      animation: glowBreath 7s ease-in-out infinite alternate;
+    }
+
+    .flower-stage::after {
+      content: "";
+      position: absolute;
+      width: 62%;
+      height: 60%;
+      left: 19%;
+      top: 17%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 224, 190, .12);
+      box-shadow: 0 0 45px rgba(90, 211, 197, .09), inset 0 0 42px rgba(239, 157, 181, .08);
+      opacity: .8;
+      transform: scale(.94);
+      animation: haloPulse 8s ease-in-out infinite;
+      pointer-events: none;
     }
 
     @keyframes glowBreath {
-      from { transform: scale(.88); opacity: .58; }
-      to { transform: scale(1.15); opacity: 1; }
+      from { transform: scale(.86) rotate(-4deg); opacity: .62; }
+      to { transform: scale(1.15) rotate(4deg); opacity: 1; }
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(.94); opacity: .4; }
+      50% { transform: scale(1.07); opacity: .9; }
     }
 
     #roseCanvas {
@@ -160,12 +217,12 @@
 
     .compliment {
       min-height: 43px;
-      color: #ffe7e1;
+      color: #fff0df;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: clamp(29px, 4.3vw, 43px);
       font-weight: 500;
       line-height: 1.05;
-      text-shadow: 0 0 24px rgba(255, 165, 187, .17);
+      text-shadow: 0 0 24px rgba(255, 197, 160, .24), 0 0 54px rgba(116, 214, 204, .12);
       transition: opacity .55s ease, transform .55s ease;
     }
 
@@ -187,10 +244,10 @@
       flex: 0 0 auto;
       margin-top: 1px;
       padding: 12px 25px;
-      border: 1px solid rgba(244, 194, 203, .54);
+      border: 1px solid rgba(244, 213, 174, .58);
       border-radius: 999px;
-      color: #fff0ed;
-      background: rgba(255, 237, 241, .055);
+      color: #fff4e9;
+      background: linear-gradient(110deg, rgba(74, 174, 166, .12), rgba(176, 112, 172, .13), rgba(232, 162, 133, .12));
       backdrop-filter: blur(12px);
       font: 300 10px "Manrope", sans-serif;
       letter-spacing: 2px;
@@ -200,8 +257,8 @@
 
     .action:hover {
       transform: translateY(-2px);
-      background: rgba(237, 151, 174, .16);
-      box-shadow: 0 0 28px rgba(255, 151, 180, .17);
+      background: linear-gradient(110deg, rgba(75, 193, 178, .2), rgba(164, 121, 218, .2), rgba(241, 173, 132, .18));
+      box-shadow: 0 0 28px rgba(115, 209, 197, .16), 0 0 48px rgba(226, 145, 178, .12);
     }
 
     .action:focus-visible { outline: 2px solid #ffced4; outline-offset: 4px; }
@@ -209,7 +266,7 @@
     .signature {
       flex: 0 0 auto;
       padding-top: 2px;
-      color: #d1a6b0;
+      color: #c6cbdc;
       font-size: 9px;
       letter-spacing: 5px;
       opacity: .74;
@@ -219,8 +276,8 @@
       position: fixed;
       z-index: 0;
       pointer-events: none;
-      color: #ffe0bd;
-      text-shadow: 0 0 10px rgba(255, 215, 177, .5);
+      color: #ffe5bb;
+      text-shadow: 0 0 10px rgba(255, 215, 177, .7), 0 0 22px rgba(105, 220, 205, .35);
       animation: twinkle 4.5s ease-in-out infinite;
     }
 
@@ -651,17 +708,17 @@
       camera.position.set(0, 0.02, 8.9);
       camera.lookAt(0, -0.03, 0);
 
-      scene.add(new THREE.HemisphereLight(0xffdce2, 0x342033, 2.0));
-      const key = new THREE.DirectionalLight(0xffd8d1, 3.1);
+      scene.add(new THREE.HemisphereLight(0xe5f5ff, 0x263044, 2.15));
+      const key = new THREE.DirectionalLight(0xffe4d2, 3.25);
       key.position.set(-3.5, 4.8, 5.8);
       key.castShadow = true;
       scene.add(key);
 
-      const fill = new THREE.PointLight(0xf4779c, 48, 9, 2);
+      const fill = new THREE.PointLight(0x79d9cc, 34, 10, 2);
       fill.position.set(3.0, 0.8, 3.0);
       scene.add(fill);
 
-      const rim = new THREE.PointLight(0xffc7a6, 32, 8, 2);
+      const rim = new THREE.PointLight(0xb7a2ff, 30, 9, 2);
       rim.position.set(-3.0, 1.4, -2.0);
       scene.add(rim);
 
