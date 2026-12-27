@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#260e1d">
+<title>Gift Hub — Для тебя</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --text: #fff0ed;
+  --rose-light: #ffb1c2;
+  --rose: #d94369;
+  --rose-dark: #71142e;
+  --gold: #f0cba6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, #713047 0%, transparent 48%),
+    radial-gradient(ellipse at 15% 80%, #572239 0%, transparent 45%),
+    linear-gradient(140deg, #190e1c, #43182f, #24121e);
+  background-size: 150% 150%;
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  animation: backgroundFlow 18s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundFlow {
+  0% { background-position: 0% 40%; }
+  50% { background-position: 100% 60%; }
+  100% { background-position: 40% 100%; }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 45%, #e88aa51b, transparent 48%),
+    linear-gradient(130deg, transparent, #ffbed00b, transparent);
+  z-index: 0;
+}
+
+.scene {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.8vh, 19px);
+  padding: 25px 18px 22px;
+}
+
+.heading {
+  width: 100%;
+  text-align: center;
+  animation: fadeIn 2s ease both;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  font-size: 10px;
+  color: #e8b4bf;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(43px, 7vw, 67px);
+  line-height: 1;
+  color: #fff0ed;
+  text-shadow: 0 0 35px #f4a1ba55;
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 300;
+  color: #e6bfc4;
+}
+
+/* FLOWER STAGE */
+
+.flower-stage {
+  position: relative;
+  width: min(90vw, 410px);
+  height: min(46svh, 410px);
+  min-height: 245px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.flower-glow {
+  position: absolute;
+  width: 100%;
+  height: 85%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ff759a30, transparent 68%);
+  filter: blur(25px);
+  animation: flowerGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes flowerGlow {
+  from { transform: scale(.85); opacity: .5; }
+  to { transform: scale(1.18); opacity: 1; }
+}
+
+#flowerSvg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: flowerSway 6s ease-in-out infinite;
+}
+
+@keyframes flowerSway {
+  0%, 100% { transform: rotate(-1deg) translateY(2px); }
+  50% { transform: rotate(1deg) translateY(-4px); }
+}
+
+/* SVG PETALS */
+
+.petal {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 220px 250px;
+  will-change: transform, opacity;
+}
+
+.petal.open {
+  animation: petalOpen 2.8s cubic-bezier(.16,.85,.25,1.08) forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes petalOpen {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) scale(.04);
+  }
+  35% {
+    opacity: 1;
+  }
+  72% {
+    transform: rotate(var(--angle)) scale(calc(var(--scale) * 1.07));
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--angle)) scale(var(--scale));
+  }
+}
+
+.core {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 220px 250px;
+}
+
+.core.open {
+  animation: coreOpen 2s 1.5s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes coreOpen {
+  from { opacity: 0; transform: scale(.1); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* NATURAL FALLING PETALS */
+
+.falling-petal {
+  position: fixed;
+  z-index: 5;
+  top: -40px;
+  pointer-events: none;
+  width: 17px;
+  height: 26px;
+  border-radius: 65% 10% 70% 20%;
+  background:
+    linear-gradient(135deg, #ffd5d8, #e85a7b 55%, #8b193e);
+  box-shadow: inset 2px 2px 5px #fff3, 0 3px 12px #16071366;
+  animation: falling linear forwards;
+}
+
+@keyframes falling {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+  }
+  12% { opacity: .95; }
+  45% {
+    transform: translate3d(calc(var(--drift) * .35), 45vh, 0)
+      rotate(calc(var(--spin) * .5));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), 110vh, 0)
+      rotate(var(--spin));
+  }
+}
+
+/* MESSAGE */
+
+.message {
+  max-width: 620px;
+  width: 100%;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.message.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.compliment {
+  min-height: 50px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(31px, 5vw, 43px);
+  font-weight: 500;
+  color: #ffe4df;
+  text-shadow: 0 0 25px #f7a9bd55;
+  transition: opacity .55s ease, transform .55s ease;
+}
+
+.compliment.fade {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.message-caption {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  line-height: 1.8;
+  text-transform: uppercase;
+  color: #dfb5bc;
+  margin-top: 4px;
+}
+
+/* BUTTON */
+
+.action {
+  position: relative;
+  z-index: 6;
+  margin-top: 2px;
+  padding: 13px 27px;
+  border: 1px solid #e8b6bd80;
+  border-radius: 40px;
+  background: #ffffff0b;
+  backdrop-filter: blur(12px);
+  color: #fff0ed;
+  font: 300 10px 'Manrope', sans-serif;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .4s ease;
+}
+
+.action:hover {
+  background: #e5a1b52c;
+  border-color: #f5d3d5;
+  box-shadow: 0 0 30px #f7a9bd35;
+  transform: translateY(-3px);
+}
+
+.signature {
+  color: #d6abb0;
+  font-size: 9px;
+  letter-spacing: 5px;
+  opacity: .7;
+  padding-bottom: 2px;
+}
+
+/* PARTICLES */
+
+.sparkle {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  color: #ffe0bb;
+  animation: sparkle 4s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: .12;
+    transform: scale(.6);
+  }
+  50% {
+    opacity: .9;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SMALL SCREENS */
+
+@media (max-height: 720px) {
+  .scene {
+    gap: 9px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .flower-stage {
+    height: 34svh;
+    min-height: 215px;
+  }
+
+  .eyebrow { margin-bottom: 7px; }
+  .subtitle { margin-top: 7px; }
+  .compliment { min-height: 42px; }
+}
+
+@media (max-width: 430px) {
+  .scene { padding-left: 12px; padding-right: 12px; }
+  .flower-stage { width: 92vw; }
+  .eyebrow { letter-spacing: 4px; }
+  .message-caption { font-size: 9px; letter-spacing: 1.5px; }
+}
+</style>
+</head>
+
+<body>
+<main class="scene">
+
+  <header class="heading">
+    <div class="eyebrow">A little moment of beauty</div>
+    <h1>Для тебя...</h1>
+    <p class="subtitle">
+      Иногда самые красивые чувства не нуждаются в словах
+    </p>
+  </header>
+
+  <div class="flower-stage">
+    <div class="flower-glow"></div>
+
+    <svg id="flowerSvg" viewBox="0 0 440 500"
+         xmlns="http://www.w3.org/2000/svg"
+         role="img" aria-label="Раскрывающаяся роза">
+
+      <defs>
+        <linearGradient id="outerGradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffe0db"/>
+          <stop offset=".18" stop-color="#e86b87"/>
+          <stop offset=".48" stop-color="#b92d54"/>
+          <stop offset=".76" stop-color="#ed829b"/>
+          <stop offset="1" stop-color="#79142f"/>
+        </linearGradient>
+
+        <linearGradient id="middleGradient" x1="0" y1="0" x2="1" y2=".8">
+          <stop offset="0" stop-color="#ffd9d8"/>
+          <stop offset=".3" stop-color="#ef8ba0"/>
+          <stop offset=".7" stop-color="#c33961"/>
+          <stop offset="1" stop-color="#7d1537"/>
+        </linearGradient>
+
+        <linearGradient id="innerGradient" x1="0" y1="0" x2=".8" y2="1">
+          <stop offset="0" stop-color="#ffe9df"/>
+          <stop offset=".35" stop-color="#f6a0ad"/>
+          <stop offset=".72" stop-color="#bd315a"/>
+          <stop offset="1" stop-color="#831a3e"/>
+        </linearGradient>
+
+        <linearGradient id="leafGradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#9eb67a"/>
+          <stop offset=".45" stop-color="#4f794d"/>
+          <stop offset="1" stop-color="#173b2c"/>
+        </linearGradient>
+
+        <radialGradient id="centerGradient">
+          <stop offset="0" stop-color="#ffbec0"/>
+          <stop offset=".5" stop-color="#e55b78"/>
+          <stop offset="1" stop-color="#861638"/>
+        </radialGradient>
+
+        <filter id="petalShadow" x="-35%" y="-35%" width="170%" height="180%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
+          <feOffset dy="5" dx="2"/>
+          <feComponentTransfer>
+            <feFuncA type="linear" slope=".28"/>
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+
+        <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="5" result="b"/>
+          <feMerge>
+            <feMergeNode in="b"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- STEM -->
+      <path d="M220 265 C216 325 229 390 216 477"
+            fill="none" stroke="#264b35"
+            stroke-width="9" stroke-linecap="round"/>
+
+      <path d="M221 275 C216 340 226 411 216 475"
+            fill="none" stroke="#769768"
+            stroke-width="2.3" opacity=".7"/>
+
+      <!-- LEAVES -->
+      <path d="M218 362 C160 333 120 344 108 375
+               C151 403 190 388 218 362Z"
+            fill="url(#leafGradient)" stroke="#213e2c" stroke-width="1"/>
+
+      <path d="M218 362 Q162 362 113 376"
+            fill="none" stroke="#b6c995" stroke-width="1.5" opacity=".65"/>
+
+      <path d="M220 404 C255 358 312 359 332 386
+               C294 422 249 419 220 404Z"
+            fill="url(#leafGradient)" stroke="#213e2c" stroke-width="1"/>
+
+      <path d="M220 404 Q274 393 328 386"
+            fill="none" stroke="#b6c995" stroke-width="1.5" opacity=".65"/>
+
+      <!-- PETALS GENERATED HERE -->
+      <g id="petals"></g>
+
+      <!-- ROSE CENTER -->
+      <g id="core" class="core">
+        <path d="M220 273 C191 255 191 225 210 211
+                 C234 193 256 211 251 233
+                 C246 250 232 253 226 240
+                 C218 222 239 217 239 232
+                 C239 244 222 247 216 235
+                 C208 216 229 202 245 211
+                 C266 224 258 251 241 264Z"
+              fill="url(#centerGradient)"
+              stroke="#7f193b" stroke-width="1.5"
+              filter="url(#petalShadow)"/>
+
+        <path d="M218 233 Q231 209 245 219"
+              fill="none" stroke="#ffe0d3"
+              stroke-width="2" opacity=".45"/>
+      </g>
+
+    </svg>
+  </div>
+
+  <section class="message" id="message">
+    <div class="compliment" id="compliment">
+      Ты прекрасна.
+    </div>
+
+    <div class="message-caption">
+      И пусть этот день будет таким же прекрасным, как ты
+    </div>
+  </section>
+
+  <button class="action" id="replay">
+    ✧ РАСКРЫТЬ РОЗУ ЕЩЁ РАЗ ✧
+  </button>
+
+  <footer class="signature">
+    WITH LOVE · GIFT HUB
+  </footer>
+
+</main>
+
+<script>
+const petalContainer = document.getElementById('petals');
+const core = document.getElementById('core');
+const message = document.getElementById('message');
+const compliment = document.getElementById('compliment');
+const replay = document.getElementById('replay');
+
+const compliments = [
+  "Ты прекрасна. Просто помни об этом.",
+  "Твоя улыбка способна украсить любой день.",
+  "В тебе есть что-то по-настоящему особенное.",
+  "Ты заслуживаешь всего самого красивого.",
+  "Пусть твои глаза всегда сияют от счастья.",
+  "Ты словно маленькое чудо в этом мире.",
+  "Оставайся такой же неповторимой.",
+  "Миру повезло, что в нём есть ты."
+];
+
+const layers = [
+  {
+    count: 10,
+    path: `M220 263
+      C174 237 151 194 158 145
+      C164 100 195 67 220 79
+      C256 91 291 134 281 180
+      C275 218 248 250 220 263Z`,
+    fill: 'url(#outerGradient)',
+    scale: .99,
+    delay: .12
+  },
+  {
+    count: 8,
+    path: `M220 260
+      C185 239 171 204 178 165
+      C185 131 206 106 223 113
+      C254 125 270 162 258 200
+      C250 228 234 248 220 260Z`,
+    fill: 'url(#middleGradient)',
+    scale: .88,
+    delay: .65
+  },
+  {
+    count: 7,
+    path: `M220 258
+      C195 237 188 208 197 182
+      C203 159 220 140 233 151
+      C255 168 260 195 244 224
+      C236 240 227 253 220 258Z`,
+    fill: 'url(#innerGradient)',
+    scale: .76,
+    delay: 1.15
+  },
+  {
+    count: 5,
+    path: `M220 256
+      C203 237 202 213 211 194
+      C221 174 237 171 246 190
+      C257 211 243 239 220 256Z`,
+    fill: 'url(#centerGradient)',
+    scale: .57,
+    delay: 1.65
+  }
+];
+
+function createFlower() {
+  petalContainer.innerHTML = '';
+
+  layers.forEach((layer, layerIndex) => {
+    for (let i = 0; i < layer.count; i++) {
+      const petal = document.createElementNS(
+        'http://www.w3.org/2000/svg',
+        'g'
+      );
+
+      const angle = (360 / layer.count) * i +
+        (layerIndex * 17);
+
+      petal.setAttribute('class', 'petal');
+      petal.style.setProperty('--angle', `${angle}deg`);
+      petal.style.setProperty('--scale', layer.scale);
+      petal.style.setProperty(
+        '--delay',
+        `${layer.delay + i * .055}s`
+      );
+
+      petal.style.zIndex = layerIndex + 1;
+
+      const shape = document.createElementNS(
+        'http://www.w3.org/2000/svg',
+        'path'
+      );
+
+      shape.setAttribute('d', layer.path);
+      shape.setAttribute('fill', layer.fill);
+      shape.setAttribute('stroke', '#68142f');
+      shape.setAttribute('stroke-opacity', '.23');
+      shape.setAttribute('stroke-width', '1.2');
+      shape.setAttribute('filter', 'url(#petalShadow)');
+
+      petal.appendChild(shape);
+      petalContainer.appendChild(petal);
+    }
+  });
+}
+
+let complimentTimer = null;
+let fallingTimer = null;
+let complimentIndex = 0;
+
+function createFallingPetal() {
+  const p = document.createElement('div');
+  p.className = 'falling-petal';
+
+  p.style.left = `${Math.random() * 100}vw`;
+  p.style.width = `${10 + Math.random() * 12}px`;
+  p.style.height = `${17 + Math.random() * 16}px`;
+
+  p.style.setProperty(
+    '--drift',
+    `${-120 + Math.random() * 240}px`
+  );
+
+  p.style.setProperty(
+    '--spin',
+    `${300 + Math.random() * 1000}deg`
+  );
+
+  p.style.animationDuration = `${7 + Math.random() * 7}s`;
+
+  document.body.appendChild(p);
+
+  setTimeout(() => p.remove(), 15000);
+}
+
+function startFallingPetals() {
+  clearInterval(fallingTimer);
+
+  for (let i = 0; i < 10; i++) {
+    setTimeout(createFallingPetal, i * 320);
+  }
+
+  fallingTimer = setInterval(createFallingPetal, 850);
+}
+
+function startCompliments() {
+  clearInterval(complimentTimer);
+
+  complimentIndex = 0;
+  compliment.textContent = compliments[0];
+  message.classList.add('visible');
+
+  complimentTimer = setInterval(() => {
+    compliment.classList.add('fade');
+
+    setTimeout(() => {
+      complimentIndex =
+        (complimentIndex + 1) % compliments.length;
+
+      compliment.textContent = compliments[complimentIndex];
+      compliment.classList.remove('fade');
+    }, 550);
+
+  }, 4500);
+}
+
+function bloom() {
+  clearInterval(complimentTimer);
+  clearInterval(fallingTimer);
+
+  message.classList.remove('visible');
+  compliment.classList.remove('fade');
+
+  document.querySelectorAll('.falling-petal').forEach(p => p.remove());
+
+  createFlower();
+
+  core.classList.remove('open');
+
+  const petals = petalContainer.querySelectorAll('.petal');
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      petals.forEach(p => p.classList.add('open'));
+      core.classList.add('open');
+    });
+  });
+
+  setTimeout(() => {
+    startCompliments();
+    startFallingPetals();
+  }, 4300);
+}
+
+function createSparkles() {
+  for (let i = 0; i < 20; i++) {
+    const s = document.createElement('span');
+
+    s.className = 'sparkle';
+    s.textContent = Math.random() > .5 ? '✦' : '·';
+
+    s.style.left = `${Math.random() * 100}vw`;
+    s.style.top = `${Math.random() * 100}vh`;
+    s.style.fontSize = `${8 + Math.random() * 12}px`;
+    s.style.animationDelay = `${Math.random() * 4}s`;
+
+    document.body.appendChild(s);
+  }
+}
+
+replay.addEventListener('click', bloom);
+
+createSparkles();
+createFlower();
+
+setTimeout(bloom, 1000);
+</script>
+</body>
+</html>
